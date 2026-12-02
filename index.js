@@ -31,7 +31,7 @@ const mensaje = document.getElementById("mensaje");
 const listaCelulares = document.getElementById("lista-celulares");
 
 const buscar = document.getElementById("buscar");
-const limpiar = document.getElementById("limpiar");
+const btnlimpiar = document.getElementById("limpiar");
 
 let celulares = [];
 
@@ -65,7 +65,27 @@ formulario.addEventListener("submit", async function(event) {
     }
 
 });
- const formulario = document 
- getElementById ("formulario-celular")
- value 
+
+
  
+btnlimpiar.onclick = function(){
+    let p = document.querySelector('#cg')
+    let inputbuscar = document.querySelector('#buscar')
+    let celularesRef = ref(db, 'celulares');
+    onValue(celularesRef, (datos) => {
+        console.log(datos)
+        //Obtenemos la información de los celulares
+        let celular = datos.val();
+        console.log(celular)
+        //Limpiamos la lista antes de actualizarla
+        p.textContent = ''
+        //Recorremos los datos obtenidos de los celulares
+        for (let id in celular) {
+        if (inputbuscar.value == celular[id].modelo) {
+            p.textContent = 'celular/modelo encontrado: '+ celular[id].marca + ' ' + celular[id].modelo
+        }
+            
+        }
+    
+    })
+}
