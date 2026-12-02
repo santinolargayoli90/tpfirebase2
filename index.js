@@ -81,8 +81,8 @@ btnlimpiar.onclick = function(){
         p.textContent = ''
         //Recorremos los datos obtenidos de los celulares
         for (let id in celular) {
-        if (inputbuscar.value == celular[id].modelo) {
-            p.textContent = 'celular/modelo encontrado: '+ celular[id].marca + ' ' + celular[id].modelo
+        if (inputbuscar.value == celular[id].marca) {
+            p.textContent = 'celular/modelo encontrado: '+ celular[id].marca + ' ' + celular[id].modelo +  " El precio es "+ celular [id]. precio + ""
         }
             
         }
